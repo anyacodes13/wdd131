@@ -1,6 +1,6 @@
 let searchText = '';
 let selectedGenre = 'all';
-let openLibraryBooks = [];
+let googleBooks = [];
 let savedBooks = JSON.parse(localStorage.getItem('pageturner-list') || '{}');
 
 function select(element) {
@@ -207,30 +207,30 @@ select('#theme-toggle').setAttribute('aria-label', darkModeSaved ? 'Switch to li
 displayBooks();
 displayReadingList();
 
-// Open Library catalog. This is a public browser-safe API; no local server or database is needed.
+// Google Books catalog. This is a public browser-safe API; no local server or database is needed.
 function escapeHtml(value) {
   return String(value || '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
 }
 
-function createOpenLibraryBookCard(book) {
+function createGoogleBookCard(book) {
   const saved = savedBooks[book.id];
   const cover = book.coverUrl ? `<img src="${book.coverUrl}" alt="" loading="lazy">` : '<span class="cover-mark" aria-hidden="true">✦</span>';
   return `<article class="book-card"><div class="cover" style="--cover:#568aa5">${cover}<span class="genre-tag">${escapeHtml(book.genre)}</span></div>
     <div class="card-body"><h3>${escapeHtml(book.title)}</h3><p class="author">${escapeHtml(book.author)}</p>
       <p class="description">${book.year ? `First published ${book.year}` : 'Publication year unavailable'}</p>
-      <div class="card-actions"><button class="save-button ${saved ? 'saved' : ''}" data-save="${escapeHtml(book.id)}" type="button">${saved ? 'Saved ✓' : 'Add to list'}</button><span>Open Library</span></div>
+      <div class="card-actions"><button class="save-button ${saved ? 'saved' : ''}" data-save="${escapeHtml(book.id)}" type="button">${saved ? 'Saved ✓' : 'Add to list'}</button><span>Google Books</span></div>
     </div></article>`;
 }
 
 function displayBooks() {
-  select('#book-grid').innerHTML = openLibraryBooks.map(createOpenLibraryBookCard).join('');
-  select('#empty-state').hidden = openLibraryBooks.length > 0;
-  const word = openLibraryBooks.length === 1 ? 'book' : 'books';
-  select('#results-summary').textContent = `${openLibraryBooks.length} ${word} from Open Library`;
+  select('#book-grid').innerHTML = googleBooks.map(createGoogleBookCard).join('');
+  select('#empty-state').hidden = googleBooks.length > 0;
+  const word = googleBooks.length === 1 ? 'book' : 'books';
+  select('#results-summary').textContent = `${googleBooks.length} ${word} from Google Books`;
 }
 
 function displayReadingList() {
-  const saved = openLibraryBooks.filter(book => savedBooks[book.id]);
+  const saved = googleBooks.filter(book => savedBooks[book.id]);
   const cards = saved.map(book => `<article class="book-card"><div class="cover" style="--cover:#568aa5"><span class="cover-mark">✦</span></div>
     <div class="card-body"><h3>${escapeHtml(book.title)}</h3><p class="author">${escapeHtml(book.author)}</p>
       <label class="sr-only" for="status-${escapeHtml(book.id)}">Reading status for ${escapeHtml(book.title)}</label>
@@ -248,42 +248,45 @@ function displayReadingList() {
   select('#progress-percent').textContent = `${progress}%`;
 }
 
-async function loadOpenLibraryBooks() {
-  const query = searchText.trim() || 'subject:fiction';
-  const params = new URLSearchParams({ q: query, limit: '30', fields: 'key,title,author_name,first_publish_year,cover_i,subject' });
+async function loadGoogleBooks() {
+  const query = searchText.trim() || 'fiction';
+  const params = new URLSearchParams({ q: query, maxResults: '30', printType: 'books' });
   try {
-    const response = await fetch(`https://openlibrary.org/search.json?${params}`);
-    if (!response.ok) throw new Error('Open Library request failed');
+    const response = await fetch(`https://www.googleapis.com/books/v1/volumes?${params}`);
+    if (!response.ok) throw new Error('Google Books request failed');
     const data = await response.json();
-    openLibraryBooks = data.docs.map(doc => ({
-      id: doc.key,
-      title: doc.title || 'Untitled',
-      author: (doc.author_name || ['Unknown author']).join(', '),
-      year: doc.first_publish_year,
+    googleBooks = (data.items || []).map(item => {
+      const info = item.volumeInfo || {};
+      return {
+      id: item.id,
+      title: info.title || 'Untitled',
+      author: (info.authors || ['Unknown author']).join(', '),
+      year: info.publishedDate || '',
       genre: selectedGenre === 'all' ? 'Book' : selectedGenre,
-      coverUrl: doc.cover_i ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg` : ''
-    }));
+      coverUrl: info.imageLinks ? (info.imageLinks.thumbnail || info.imageLinks.smallThumbnail || '') : ''
+      };
+    });
     displayBooks();
     displayReadingList();
   } catch (error) {
-    openLibraryBooks = [];
+    googleBooks = [];
     select('#book-grid').innerHTML = '';
     select('#empty-state').hidden = false;
-    select('#results-summary').textContent = 'Could not connect to Open Library.';
+    select('#results-summary').textContent = 'Could not connect to Google Books.';
   }
 }
 
 select('#search-form').addEventListener('input', function () {
-  clearTimeout(loadOpenLibraryBooks.timer);
-  loadOpenLibraryBooks.timer = setTimeout(loadOpenLibraryBooks, 300);
+  clearTimeout(loadGoogleBooks.timer);
+  loadGoogleBooks.timer = setTimeout(loadGoogleBooks, 300);
 });
 
 select('#search-form').addEventListener('reset', function () {
   setTimeout(function () {
     searchText = '';
     selectedGenre = 'all';
-    loadOpenLibraryBooks();
+    loadGoogleBooks();
   }, 0);
 });
 
-loadOpenLibraryBooks();
+loadGoogleBooks();

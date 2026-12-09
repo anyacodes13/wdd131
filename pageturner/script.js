@@ -1,5 +1,6 @@
 let searchText = '';
 let selectedGenre = 'all';
+let openLibraryBooks = [];
 let savedBooks = JSON.parse(localStorage.getItem('pageturner-list') || '{}');
 
 function select(element) {
@@ -207,8 +208,6 @@ displayBooks();
 displayReadingList();
 
 // Open Library catalog. This is a public browser-safe API; no local server or database is needed.
-let openLibraryBooks = [];
-
 function escapeHtml(value) {
   return String(value || '').replace(/[&<>'"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
 }

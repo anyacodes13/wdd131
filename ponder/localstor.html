@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Storage</title>
+  <script src="localstorage.js" defer></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: auto;
+      max-width: 600px;
+      margin-top: 50px;
+    }
+    form {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+    input {
+      margin: 5px 0;
+    }
+    button {
+      padding: 10px;
+      margin: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    </style>
+</head>
+
+<body>
+    <form id="song-form">
+        <input type="text" id="song" placeholder="Enter a song name">
+        <input type="text" id="artist" placeholder="Enter the artist name">
+        <button type="submit">Add Song</button>
+    </form>
+
+    <ul id="song-list"></ul>
+</body>
+</html>

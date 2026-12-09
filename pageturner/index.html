@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PageTurner helps students and casual readers discover books and track their reading progress.">
+    <title>PageTurner</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#recommendations" aria-label="PageTurner home">
+        <img src="images/Logo-removebg-preview.png" alt="PageTurner stack of books logo" width="80" height="80">
+        <span>PageTurner</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <button class="nav-link active" data-view="recommendations">Discover</button>
+        <button class="nav-link" data-view="reading-list">My reading list <span class="nav-count" id="nav-count">0</span></button>
+      </nav>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">◐</button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <h1 id="page-title">Find a story worth staying up for.</h1>
+          <p class="hero-copy">Browse thoughtful recommendations, save your favorites, and make reading progress feel visible.</p>
+        </div>
+        <div class="hero-stat" aria-label="Reading progress summary">
+          <strong id="progress-percent">0%</strong>
+          <span>of your saved books completed</span>
+        </div>
+      </section>
+
+      <section id="recommendations" class="view" aria-labelledby="recommendations-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="recommendations-title">Book recommendations</h2>
+          </div>
+          <p id="results-summary" class="results-summary" aria-live="polite">Loading books from your library…</p>
+        </div>
+
+        <form class="controls" id="search-form">
+          <label class="search-field">
+            <span class="sr-only">Search books by title or author</span>
+            <input id="search-input" type="search" placeholder="Search title or author" autocomplete="off">
+            <span aria-hidden="true">⌕</span>
+          </label>
+          <label class="select-field">
+            <span class="sr-only">Filter by genre</span>
+            <select id="genre-filter">
+              <option value="all">All genres</option>
+              <option value="Fantasy">Fantasy</option>
+              <option value="Mystery">Mystery</option>
+              <option value="Science Fiction">Science Fiction</option>
+              <option value="Biography">Biography</option>
+              <option value="Classic">Classic</option>
+              <option value="Romance">Romance</option>
+              <option value="Historical Fiction">Historical Fiction</option>
+            </select>
+          </label>
+          <button class="button secondary-button" type="reset">Clear</button>
+        </form>
+
+        <div class="book-grid" id="book-grid"></div>
+        <p class="empty-state" id="empty-state" hidden>No books match that search. Try a different title, author, or genre.</p>
+      </section>
+
+      <section id="reading-list" class="view reading-view" aria-labelledby="reading-title" hidden>
+        <div class="section-heading">
+          <div>
+            <h2 id="reading-title">My reading list</h2>
+          </div>
+          <p class="results-summary" id="list-summary"></p>
+        </div>
+        <div class="list-layout">
+          <aside class="profile-card">
+            <div class="avatar">PT</div>
+            <h3>Reading rhythm</h3>
+            <p>Small, steady pages add up. Keep your shelf moving one chapter at a time.</p>
+            <div class="progress-track large"><span id="list-progress-bar"></span></div>
+            <p class="progress-label" id="list-progress-label">No books saved yet.</p>
+          </aside>
+          <div class="saved-grid" id="saved-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><strong>PageTurner</strong> — made for your next favorite book.</p>
+      <p>Tip: save a mix of short and long reads to keep your momentum going.</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

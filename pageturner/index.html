@@ -4,43 +4,38 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="PageTurner helps students and casual readers discover books and track their reading progress.">
+    <link rel="icon" href="favicon_io/favicon.ico" type="image/x-icon">
     <title>PageTurner</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="library_kay_plus.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
+    <!-- The header has the logo, title, and navigation buttons. -->
     <header class="site-header">
       <a class="brand" href="#recommendations" aria-label="PageTurner home">
-        <img src="images/Logo-removebg-preview.png" alt="PageTurner stack of books logo" width="80" height="80">
+        <img src="images/Logo-removebg-preview.png" alt="PageTurner stack of books logo" id="logo">
         <span>PageTurner</span>
       </a>
-      <nav aria-label="Primary navigation">
+      <nav>
         <button class="nav-link active" data-view="recommendations">Discover</button>
         <button class="nav-link" data-view="reading-list">My reading list <span class="nav-count" id="nav-count">0</span></button>
       </nav>
       <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">◐</button>
     </header>
 
+    <!-- The main area holds the Discover and reading list views. -->
     <main>
-      <section class="hero" aria-labelledby="page-title">
-        <div>
-          <h1 id="page-title">Find a story worth staying up for.</h1>
-          <p class="hero-copy">Browse thoughtful recommendations, save your favorites, and make reading progress feel visible.</p>
-        </div>
-        <div class="hero-stat" aria-label="Reading progress summary">
-          <strong id="progress-percent">0%</strong>
-          <span>of your saved books completed</span>
-        </div>
-      </section>
-
+      <!-- The discover view shows recommended books.  -->
       <section id="recommendations" class="view" aria-labelledby="recommendations-title">
         <div class="section-heading">
           <div>
-            <h2 id="recommendations-title">Book recommendations</h2>
+            <h1 id="recommendations-title">Book Recommendations</h1>
           </div>
           <p id="results-summary" class="results-summary" aria-live="polite">Loading books from your library…</p>
         </div>
-
+        
+        <!-- The search bar -->
         <form class="controls" id="search-form">
           <label class="search-field">
             <span class="sr-only">Search books by title or author</span>
@@ -58,6 +53,9 @@
               <option value="Classic">Classic</option>
               <option value="Romance">Romance</option>
               <option value="Historical Fiction">Historical Fiction</option>
+              <option value="Horror">Horror</option>
+              <option value="Dystopian">Dystopian</option>
+              <option value="Sports Fiction">Sports Fiction</option>
             </select>
           </label>
           <button class="button secondary-button" type="reset">Clear</button>
@@ -67,6 +65,7 @@
         <p class="empty-state" id="empty-state" hidden>No books match that search. Try a different title, author, or genre.</p>
       </section>
 
+      <!-- This section shows the books the user saved. -->
       <section id="reading-list" class="view reading-view" aria-labelledby="reading-title" hidden>
         <div class="section-heading">
           <div>
@@ -76,7 +75,6 @@
         </div>
         <div class="list-layout">
           <aside class="profile-card">
-            <div class="avatar">PT</div>
             <h3>Reading rhythm</h3>
             <p>Small, steady pages add up. Keep your shelf moving one chapter at a time.</p>
             <div class="progress-track large"><span id="list-progress-bar"></span></div>
@@ -87,11 +85,13 @@
       </section>
     </main>
 
+    <!-- The footer gives the site a short closing message. -->
     <footer class="site-footer">
       <p><strong>PageTurner</strong> — made for your next favorite book.</p>
       <p>Tip: save a mix of short and long reads to keep your momentum going.</p>
     </footer>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <!-- JavaScript uses this empty box to show short messages. -->
+    <div class="temporary_message" id="temporary_message" role="status" aria-live="polite"></div>
   </body>
 </html>

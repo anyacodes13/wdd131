@@ -1,14 +1,13 @@
-/* Make widths include padding so the page does not become too wide. */
+
 * {
   box-sizing: border-box;
 }
 
-/* Store the main colors so they are easy to reuse. */
+
 :root {
   --ink: #19324a;
   --soft-ink: #496071;
   --paper: #ffffff;
-  --light-paper: #edf6ed;
   --sage: #aabd8c;
   --green: #62704c;
   --line: #d5ddd5;
@@ -16,13 +15,13 @@
   --shadow: 0 16px 40px rgba(25, 50, 74, 0.1);
 }
 
-/* Set the size of the logo. */
+
 #logo{
   width: 40px;
   height: 40px;
 }
 
-/* Set the basic look of the whole page. */
+
 body {
   margin: 0;
   background: var(--paper);
@@ -42,7 +41,7 @@ button {
   cursor: pointer;
 }
 
-/* Keep the site header at the top of the page. */
+
 .site-header {
   align-items: center;
   background: rgba(255, 255, 255, 0.94);
@@ -55,7 +54,7 @@ button {
   z-index: 10;
 }
 
-/* Style the site name and logo together. */
+
 .brand {
   align-items: center;
   color: var(--ink);
@@ -73,7 +72,7 @@ button {
   width: 42px;
 }
 
-/* Style the navigation links. */
+
 nav {
   display: flex;
   gap: 4px;
@@ -83,10 +82,7 @@ nav {
   background: transparent;
   border: 0;
   color: var(--soft-ink);
-  padding: 8.8px 10.4px;
-}
-
-.nav-link {
+  padding: 9px 10px;
   font-size: 0.88rem;
   font-weight: bold;
 }
@@ -102,21 +98,26 @@ nav {
   color: var(--ink);
   display: inline-block;
   font-size: 0.72rem;
-  margin-left: 3.2px;
+  margin-left: 3px;
   min-width: 20px;
-  padding: 0.8px 4.8px;
+  padding: 1px 5px;
   text-align: center;
 }
 
 .icon-button {
-  border: 1px solid var(--line);
+  border: 1px solid var(--line) ;
   border-radius: 50%;
   height: 38px;
   padding: 0;
   width: 38px;
+  background: #e8d8c3;
 }
 
-/* Give the main content room on the page. */
+.icon-button:hover {
+  background: #fff8e7;
+}
+
+
 main {
   margin: auto;
   padding: 32px 5%;
@@ -148,11 +149,11 @@ h1 {
 h2 {
   font-size: clamp(1.7rem, 4vw, 2.5rem);
   line-height: 1.2;
-  margin: 5.6px 0 0;
+  margin: 6px 0 0;
 }
 
 h3 {
-  margin: 12px 0 5.6px;
+  margin: 12px 0 6px;
 }
 
 .results-summary {
@@ -161,10 +162,10 @@ h3 {
   margin: 0;
 }
 
-/* Arrange the search and filter controls. */
+
 .controls {
   display: grid;
-  gap: 11.2px;
+  gap: 11px;
   grid-template-columns: 1fr auto;
   margin-bottom: 28px;
 }
@@ -176,7 +177,7 @@ h3 {
   border-radius: 10px;
   display: flex;
   grid-column: 1 / -1;
-  padding: 0 12.8px;
+  padding: 0 13px;
 }
 
 .search-field input {
@@ -185,7 +186,7 @@ h3 {
   color: var(--ink);
   min-width: 0;
   outline: 0;
-  padding: 12.8px 6.4px;
+  padding: 13px 6px;
   width: 100%;
 }
 
@@ -198,7 +199,7 @@ h3 {
   border: 1px solid var(--line);
   border-radius: 10px;
   color: var(--ink);
-  padding: 12px 12.8px;
+  padding: 12px 13px;
   width: 100%;
 }
 
@@ -210,7 +211,7 @@ h3 {
 }
 
 .secondary-button {
-  background: var(--light-paper);
+  background: var(--paper);
   color: var(--ink);
 }
 
@@ -218,7 +219,7 @@ h3 {
   background: var(--sage);
 }
 
-/* Make book cards into a responsive grid. */
+
 .book-grid,
 .saved-grid {
   display: grid;
@@ -226,7 +227,7 @@ h3 {
   grid-template-columns: 1fr;
 }
 
-/* Style each book card. */
+
 .book-card {
   background: var(--card);
   border: 1px solid var(--line);
@@ -251,7 +252,7 @@ h3 {
   padding: 16px;
 }
 
-/* Add a small color strip for the book genre. */
+
 .genre-strip {
   background: var(--genre-color);
   height: 10px;
@@ -270,7 +271,7 @@ h3 {
 
 .author {
   font-size: 0.85rem;
-  margin: 4px 0 9.6px;
+  margin: 4px 0 10px;
 }
 
 .description {
@@ -278,7 +279,7 @@ h3 {
   margin: 0 0 16px;
 }
 
-/* Put the card button and genre text on one line. */
+
 .card-actions {
   align-items: center;
   display: flex;
@@ -293,7 +294,7 @@ h3 {
   border-radius: 9px;
   color: white;
   font-weight: bold;
-  padding: 9.6px 12.8px;
+  padding: 10px 13px;
 }
 
 .save-button:hover {
@@ -312,19 +313,19 @@ h3 {
   text-align: center;
 }
 
-/* Add space above the reading list section. */
+
 .reading-view {
   border-top: 1px solid var(--line);
   padding-top: 48px;
 }
 
-/* Lay out the progress box and saved books. */
+
 .list-layout {
   display: grid;
   gap: 20px;
 }
 
-/* Show the user's reading progress. */
+
 .progress-track {
   background: rgba(255, 255, 255, 0.2);
   border-radius: 99px;
@@ -346,7 +347,7 @@ h3 {
 
 .saved-grid .card-body {
   min-width: 0;
-  padding: 14.4px;
+  padding: 14px;
 }
 
 .saved-grid .card-body h3,
@@ -354,18 +355,18 @@ h3 {
   overflow-wrap: anywhere;
 }
 
-/* Style the reading status menu. */
+
 .status-select {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
   font-size: 0.8rem;
-  padding: 7.2px;
+  padding: 7px;
   width: 100%;
 }
 
-/* Style the button that removes a saved book. */
+
 .remove-button {
   background: transparent;
   border: 1px solid #b56b7a;
@@ -373,7 +374,7 @@ h3 {
   color: #9b4f60;
   font-size: 0.8rem;
   margin-top: 8px;
-  padding: 7.2px;
+  padding: 7px;
   width: 100%;
 }
 
@@ -382,14 +383,14 @@ h3 {
   color: white;
 }
 
-/* Style the text at the bottom of the page. */
+
 .site-footer {
   border-top: 1px solid var(--line);
   color: var(--soft-ink);
   display: flex;
   flex-direction: column;
   font-size: 0.85rem;
-  gap: 4.8px;
+  gap: 5px;
   justify-content: space-between;
   margin: auto;
   max-width: 1250px;
@@ -400,7 +401,7 @@ h3 {
   margin: 0;
 }
 
-/* Style the short message shown by JavaScript. */
+
 .temporary_message {
   background: var(--ink);
   border-radius: 10px;
@@ -430,12 +431,12 @@ h3 {
   width: 1px;
 }
 
-/* Hide sections when JavaScript sets the hidden attribute. */
+
 [hidden] {
   display: none !important;
 }
 
-/* These colors are used when dark mode is turned on. */
+
 body.dark {
   --paper: #19324a;
   --light-paper: #274d71;
@@ -451,7 +452,7 @@ body.dark .site-header {
 }
 
 
-/* Change the layout for medium screens. */
+
 @media (min-width: 650px) {
   #logo{
   width: 80px;
@@ -476,8 +477,8 @@ body.dark .site-header {
   }
 }
 
-/* Change the layout for large screens. */
-/* Keep the header and heading inside a small phone screen. */
+
+
 @media (max-width: 649px) {
   .site-header {
     flex-wrap: wrap;
@@ -545,15 +546,5 @@ body.dark .site-header {
 
   .saved-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Reduce animations for users who ask for less motion. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition: none !important;
   }
 }

@@ -1,16 +1,12 @@
-// Get all books, then put them in alphabetical order.
 let books = libraryKayPlus.books
   .concat(libraryKayPlus.databaseBooks)
   .sort(function (firstBook, secondBook) {
     return firstBook.title.localeCompare(secondBook.title);
   });
 
-// These variables remember the current search and saved books.
 let searchText = '';
 let selectedGenre = 'all';
 let savedBooks = JSON.parse(localStorage.getItem('pageturner-list') || '{}');
-
-// These colors are used for the different book genres.
 const genreColors = {
   Fantasy: '#62704c',
   Mystery: '#a65d4c',
@@ -24,17 +20,14 @@ const genreColors = {
   'Sports Fiction': '#b47b2c'
 };
 
-// Find one element on the page by using its selector.
 function select(element) {
   return document.querySelector(element);
 }
 
-// Save the reading list in the browser.
 function saveReadingList() {
   localStorage.setItem('pageturner-list', JSON.stringify(savedBooks));
 }
 
-// Remove saved books that are no longer in the catalog.
 function removeOldSavedBooks() {
   const validIds = new Set(books.map(function (book) {
     return book.id;
@@ -51,7 +44,7 @@ function removeOldSavedBooks() {
   saveReadingList();
 }
 
-// Show a short message to the user.
+
 function showMessage(message) {
   const temporaryMessage = select('#temporary_message');
   temporaryMessage.textContent = message;
@@ -63,7 +56,6 @@ function showMessage(message) {
   }, 2200);
 }
 
-// Find books that match the search and genre filter.
 function getBooksToShow() {
   const matchingBooks = [];
   const search = searchText.toLowerCase();
@@ -81,7 +73,6 @@ function getBooksToShow() {
   return matchingBooks;
 }
 
-// Calculate how much of the reading list is finished.
 function getProgress() {
   const savedList = Object.values(savedBooks);
   const completedBooks = savedList.filter(function (book) {
@@ -92,12 +83,10 @@ function getProgress() {
   return Math.round((completedBooks.length / savedList.length) * 100);
 }
 
-// Pick a color for a book's genre.
 function getGenreColor(genre) {
   return genreColors[genre] || '#2f7d32';
 }
 
-// Build the HTML for one book on the Discover page.
 function createBookCard(book) {
   const saved = savedBooks[book.id];
   const buttonText = saved ? 'Saved ✓' : 'Add to list';
@@ -117,7 +106,6 @@ function createBookCard(book) {
   </article>`;
 }
 
-// Put the matching book cards on the Discover page.
 function displayBooks() {
   const matchingBooks = getBooksToShow();
   const cards = matchingBooks.map(function (book) {
@@ -131,7 +119,7 @@ function displayBooks() {
   select('#results-summary').textContent = `${matchingBooks.length} ${word} in your library`;
 }
 
-// Build the HTML for one book on the reading list page.
+
 function createSavedCard(book) {
   const status = savedBooks[book.id].status;
 
@@ -151,7 +139,6 @@ function createSavedCard(book) {
   </article>`;
 }
 
-// Put saved books and reading progress on the reading list page.
 function displayReadingList() {
   const saved = books.filter(function (book) {
     return savedBooks[book.id];
@@ -174,7 +161,6 @@ function displayReadingList() {
   select('#nav-count').textContent = saved.length;
 }
 
-// Switch between the Discover page and the reading list page.
 function changeView(viewName) {
   document.querySelectorAll('.view').forEach(function (view) {
     view.hidden = view.id !== viewName;
@@ -188,7 +174,6 @@ function changeView(viewName) {
   if (viewName === 'recommendations') displayBooks();
 }
 
-// Change between the light and dark color themes.
 function toggleDarkMode() {
   const button = select('#theme-toggle');
   const isDark = document.body.classList.toggle('dark');
@@ -201,14 +186,11 @@ function toggleDarkMode() {
   button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
 }
 
-// Update the book list when the user types or changes the genre.
 select('#search-form').addEventListener('input', function (event) {
   if (event.target.id === 'search-input') searchText = event.target.value;
   if (event.target.id === 'genre-filter') selectedGenre = event.target.value;
   displayBooks();
 });
-
-// Clear the search and show all books again.
 select('#search-form').addEventListener('reset', function () {
   setTimeout(function () {
     searchText = '';
@@ -216,8 +198,6 @@ select('#search-form').addEventListener('reset', function () {
     displayBooks();
   }, 0);
 });
-
-// Add or remove a book when its button is clicked.
 select('#book-grid').addEventListener('click', function (event) {
   const button = event.target.closest('[data-save]');
   if (!button) return;
@@ -235,8 +215,6 @@ select('#book-grid').addEventListener('click', function (event) {
   displayBooks();
   displayReadingList();
 });
-
-// Save a new reading status when the user changes it.
 select('#saved-grid').addEventListener('change', function (event) {
   const statusSelect = event.target.closest('[data-status]');
   if (!statusSelect) return;
@@ -247,8 +225,6 @@ select('#saved-grid').addEventListener('change', function (event) {
   displayBooks();
   showMessage('Reading progress updated.');
 });
-
-// Remove a book when the reading list button is clicked.
 select('#saved-grid').addEventListener('click', function (event) {
   const button = event.target.closest('[data-remove]');
   if (!button) return;
@@ -259,26 +235,19 @@ select('#saved-grid').addEventListener('click', function (event) {
   displayBooks();
   showMessage('Removed from your reading list.');
 });
-
-// Add page-changing behavior to the navigation buttons.
 document.querySelectorAll('[data-view]').forEach(function (button) {
   button.addEventListener('click', function () {
     changeView(button.dataset.view);
   });
 });
 
-// Let the theme button change the page colors.
 select('#theme-toggle').addEventListener('click', toggleDarkMode);
-
-// Load the theme that the user used last time.
 const darkModeSaved = localStorage.getItem('pageturner-dark') === 'true';
 document.body.classList.toggle('dark', darkModeSaved);
 select('#logo').src = darkModeSaved ? 'images/Logo-inverted.png' : 'images/Logo.png';
 select('#logo').classList.toggle('dark', darkModeSaved);
 select('#theme-toggle').setAttribute('aria-pressed', darkModeSaved);
 select('#theme-toggle').setAttribute('aria-label', darkModeSaved ? 'Switch to light mode' : 'Switch to dark mode');
-
-// Clean old data, then show both parts of the page.
 removeOldSavedBooks();
 displayBooks();
 displayReadingList();

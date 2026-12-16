@@ -11,7 +11,7 @@
     <script src="script.js" defer></script>
   </head>
   <body>
-    <!-- The header has the logo, title, and navigation buttons. -->
+    
     <header class="site-header">
       <a class="brand" href="#recommendations" aria-label="PageTurner home">
         <img src="images/Logo-removebg-preview.png" alt="PageTurner stack of books logo" id="logo">
@@ -24,9 +24,9 @@
       <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">◐</button>
     </header>
 
-    <!-- The main area holds the Discover and reading list views. -->
+    
     <main>
-      <!-- The discover view shows recommended books.  -->
+      
       <section id="recommendations" class="view" aria-labelledby="recommendations-title">
         <div class="section-heading">
           <div>
@@ -35,7 +35,7 @@
           <p id="results-summary" class="results-summary" aria-live="polite">Loading books from your library…</p>
         </div>
         
-        <!-- The search bar -->
+        
         <form class="controls" id="search-form">
           <label class="search-field">
             <span class="sr-only">Search books by title or author</span>
@@ -65,7 +65,7 @@
         <p class="empty-state" id="empty-state" hidden>No books match that search. Try a different title, author, or genre.</p>
       </section>
 
-      <!-- This section shows the books the user saved. -->
+      
       <section id="reading-list" class="view reading-view" aria-labelledby="reading-title" hidden>
         <div class="section-heading">
           <div>
@@ -85,13 +85,14 @@
       </section>
     </main>
 
-    <!-- The footer gives the site a short closing message. -->
+    
     <footer class="site-footer">
       <p><strong>PageTurner</strong> — made for your next favorite book.</p>
       <p>Tip: save a mix of short and long reads to keep your momentum going.</p>
     </footer>
 
-    <!-- JavaScript uses this empty box to show short messages. -->
+    
     <div class="temporary_message" id="temporary_message" role="status" aria-live="polite"></div>
   </body>
 </html>
+
